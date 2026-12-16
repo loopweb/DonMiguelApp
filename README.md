@@ -29,3 +29,6 @@ Do not publish credentials in issues. If a credential is exposed, revoke/rotate 
 
 ## Live app
 https://donmiguelapp.onrender.com
+
+
+<!-- Zuletzt gepflegt: 16.12.2026 -->
