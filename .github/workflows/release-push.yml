@@ -5,17 +5,33 @@ on:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
+concurrency:
+  group: check-don-miguel-release
+  cancel-in-progress: false
+
 jobs:
   check-release:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Wake Render and check for new release
+      - name: Wake Render
+        run: |
+          curl --silent --show-error \
+            --max-time 60 \
+            "https://donmiguelapp.onrender.com/" \
+            > /dev/null || true
+
+      - name: Wait for Render
+        run: sleep 30
+
+      - name: Check for new release
         env:
           PUSH_CHECK_SECRET: ${{ secrets.PUSH_CHECK_SECRET }}
         run: |
           curl --fail-with-body \
-            --retry 2 \
+            --retry 3 \
             --retry-delay 20 \
+            --retry-all-errors \
             --max-time 180 \
             -X POST \
             -H "X-DMC-Push-Secret: ${PUSH_CHECK_SECRET}" \
