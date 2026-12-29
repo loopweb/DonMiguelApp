@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION='2.7.6';
+const APP_VERSION='2.7.7';
 
 // The main playlists, always shown first and in this order. All other public
 // playlists of the channel are added behind them automatically (newest first).
@@ -533,7 +533,9 @@ function renderLinkGroup(selector,items,featured){
   const ordered=featured?[...items.filter(([name])=>name===featured),...items.filter(([name])=>name!==featured)]:items;
   const hasFeatured=!!featured&&ordered.length>0&&ordered[0][0]===featured;
   const rest=ordered.length-(hasFeatured?1:0);
-  $(selector).innerHTML=ordered.map(([name,url],index)=>{
+  const targetElement=$(selector);
+  if(!targetElement)return; // Older cached HTML may not yet contain a newly added section.
+  targetElement.innerHTML=ordered.map(([name,url],index)=>{
     const wide=(hasFeatured&&index===0)||(rest%2===1&&index===ordered.length-1);
     // A mail link opens the mail app directly, not a new browser tab.
     const target=url.startsWith('mailto:')?'':' target="_blank" rel="noopener"';
