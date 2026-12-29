@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION='2.7.5';
+const APP_VERSION='2.7.6';
 
 // The main playlists, always shown first and in this order. All other public
 // playlists of the channel are added behind them automatically (newest first).
@@ -22,7 +22,6 @@ const linkGroups={
     ['Apple Music','https://music.apple.com/de/artist/don-miguel-de-cabarete/1819273199','applemusic.svg'],
     ['Amazon Music','https://music.amazon.com/artists/B0FBLTZGWF/don-miguel-de-cabarete','amazonmusic.svg'],
     ['YouTube Music','https://music.youtube.com/@migflow','youtubemusic.svg'],
-    ['laut.fm','https://laut.fm/don-miguel','laut.svg'],
     ['SoundCloud','https://soundcloud.com/loopweb']
   ],
   official:[
@@ -35,9 +34,10 @@ const linkGroups={
     ['TikTok','https://www.tiktok.com/@loopweb','tiktok.svg'],
     ['Facebook','https://www.facebook.com/donmiguel.music/','facebook.svg'],
     ['X / Twitter','https://x.com/loopweb','x.svg'],
-    ['Onplug','https://onplug.net/pages/migflow','onplug.svg'],
-    ['Telegram','https://t.me/CabareteVibes'],
-    ['Email','mailto:donmiguel@vodafonemail.de']
+    ['Telegram','https://t.me/CabareteVibes']
+  ],
+  radio:[
+    ['laut.fm','https://laut.fm/don-miguel','laut.svg']
   ]
 };
 
@@ -540,9 +540,10 @@ function renderLinkGroup(selector,items,featured){
     return `<a class="link-tile${wide?' is-wide':''}" href="${esc(url)}"${target}><span>${esc(name)}</span><b aria-hidden="true">↗</b></a>`;
   }).join('');
 }
-renderLinkGroup('#musicLinks',linkGroups.music,'YouTube');
+renderLinkGroup('#musicLinks',linkGroups.music);
 renderLinkGroup('#officialLinks',linkGroups.official);
 renderLinkGroup('#socialLinks',linkGroups.social);
+renderLinkGroup('#radioLinks',linkGroups.radio);
 
 /* ---------- Player ---------- */
 
