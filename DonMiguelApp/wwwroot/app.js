@@ -1,6 +1,6 @@
 'use strict';
 
-const APP_VERSION='2.7.7';
+const APP_VERSION='2.7.8';
 
 // The main playlists, always shown first and in this order. All other public
 // playlists of the channel are added behind them automatically (newest first).
@@ -545,6 +545,43 @@ function renderLinkGroup(selector,items,featured){
 renderLinkGroup('#musicLinks',linkGroups.music);
 renderLinkGroup('#officialLinks',linkGroups.official);
 renderLinkGroup('#socialLinks',linkGroups.social);
+
+// Ensure the new sections also appear if an installed PWA still has the
+// previous HTML shell (2.7.5) while its JavaScript has already updated.
+function ensureRadioAndEmailSections(){
+  const social=document.querySelector('#socialLinks');
+  if(social && !document.querySelector('#radioLinks')){
+    const title=document.createElement('h3');
+    title.className='group-title';
+    title.textContent='Radio';
+    const grid=document.createElement('div');
+    grid.id='radioLinks';
+    grid.className='link-grid';
+    social.after(title,grid);
+  }
+  const legalTitle=[...document.querySelectorAll('.section-head h2')]
+    .find(el=>el.textContent.trim().toLowerCase()==='legal & info');
+  const legalList=legalTitle?.closest('.section-head')?.nextElementSibling;
+  if(legalList?.classList.contains('row-list') && !legalList.querySelector('a[href^="mailto:"]')){
+    const email=document.createElement('a');
+    email.className='row';
+    email.href='mailto:donmiguel@vodafonemail.de';
+    const label=document.createElement('span');
+    label.textContent='Email';
+    const arrow=document.createElement('b');
+    arrow.setAttribute('aria-hidden','true');
+    arrow.textContent='↗';
+    email.append(label,arrow);
+    const versionRow=[...legalList.children].find(el=>el.textContent.includes('App Version'));
+    if(versionRow)legalList.insertBefore(email,versionRow);
+    else legalList.append(email);
+  }
+  // Refresh the displayed version even when the previous HTML is still cached.
+  const versionRow=[...(legalList?.children||[])].find(el=>el.textContent.includes('App Version'));
+  const versionLabel=versionRow?.querySelector('small');
+  if(versionLabel)versionLabel.textContent=APP_VERSION;
+}
+ensureRadioAndEmailSections();
 renderLinkGroup('#radioLinks',linkGroups.radio);
 
 /* ---------- Player ---------- */
